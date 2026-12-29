@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>水汽去哪了？ · 尼罗河长夜</title>
+<link rel="stylesheet" href="air.css">
+<script defer src="air-data.js"></script>
+<script defer src="air.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="fresco" aria-hidden="true"></div>
+  <nav class="wrap">
+    <a href="../index.html" class="back">‹　返回王后谷</a>
+    <button id="source" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>对照原图</button>
+  </nav>
+  <div class="wrap lead">
+    <div class="eyebrow">奈菲尔塔莉王后墓 <i></i> 主墓室</div>
+    <h1>水汽去哪了<span>？</span></h1>
+    <p>八月，37 人停留半小时。一月，21 人停留一小时。<br>人群离开后，哪一次墓室里的湿气散得更快？</p>
+    <small>主墓室全景演绎</small>
+  </div>
+</header>
+<main class="wrap">
+  <section class="measure" aria-label="两次参观的相对湿度变化">
+    <div class="toolbar">
+      <button type="button" id="play" aria-label="播放两次参观" title="播放两次参观">
+       <svg viewBox="0 0 40 40" aria-hidden="true"><path class="go" d="M16 11L29 20 16 29Z"/><path class="halt" d="M14 12h4v16h-4zM22 12h4v16h-4z"/></svg>
+      </button>
+      <h2 id="time">离场后 30 分钟</h2>
+      <p id="hint">拖动日轮，比较同一时刻的湿度变化</p>
+      <button id="pin"><svg width="17" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 21V2m0 1c6-4 7 3 14-1v10c-7 4-8-3-14 1"/></svg><span>以此刻为起点</span></button>
+    </div>
+    <div class="chart" id="chart">
+      <div class="row summer">
+        <div class="label"><h3>八月</h3><p>1991.08.07</p><strong id="v0"></strong></div>
+        <div class="lane" id="line0"></div>
+        <div class="difference" id="d0"></div>
+      </div>
+      <div class="row winter">
+        <div class="label"><h3>一月</h3><p>1992.01.05</p><strong id="v1"></strong></div>
+        <div class="lane" id="line1"></div>
+        <div class="difference" id="d1"></div>
+      </div>
+      <div class="track" id="drag">
+        <div class="ticks" aria-hidden="true"></div>
+        <div id="interval"></div>
+        <div id="startLine"></div>
+        <div class="cursor" id="cursor">
+          <svg viewBox="-23 -23 46 46" aria-hidden="true"><circle r="18.4" stroke-width="4" stroke-dasharray="1 3.13"/><circle r="14.2"/><circle r="10" fill="currentColor"/></svg>
+        </div>
+        <input id="when" type="range" min="-90" max="180" step="5" value="30" aria-label="两次参观相对离场的时间" aria-describedby="hint">
+      </div>
+    </div>
+    <div class="scale"><span>相对湿度 · 原图估读</span><span class="minutes">时间（分钟）</span><span id="baseline">与离场时相比</span></div>
+    <div class="reading" id="reading" aria-live="polite" aria-atomic="true"><h3 id="event"></h3><p id="explain"></p></div>
+  </section>
+  <section class="after" aria-labelledby="outcome">
+   <div class="story">
+    <div class="eyebrow">离场之后 <i></i> 壁画与水分</div>
+    <h2 id="outcome">湿度降了，水去哪了？</h2>
+    <p>一部分水汽随空气排到墓外，另一部分被壁画、灰泥和石灰岩等材料吸收。等空气干下来，材料又会慢慢释放水分。</p>
+    <p>研究者继续追踪参观者带来的水分。八月的参观更短，水分却在墓里留得更久。</p>
+   </div>
+   <figure>
+    <figcaption>参观带来的水分，多久才降到原来的 5%？</figcaption>
+    <div id="outcomes"></div>
+    <p>这里的 5% 指新增水分的残留比例，与上图的空气相对湿度含义不同。</p>
+   </figure>
+  </section>
+  <footer>据 Shin Maekawa，《艺术与永恒》所收王后墓环境监测研究，Getty 保护研究所，1993 年，第 114–119 页。两次人数与停留时间不同，无法单独推算季节的影响。</footer>
+</main>
+<dialog id="sources" aria-labelledby="sourceTitle">
+ <form method="dialog"><h2 id="sourceTitle">对照原始监测图</h2><button aria-label="关闭原图" autofocus>×</button></form>
+ <div class="notes">
+   <p>沿着原图里的<strong>实线</strong>左右拖动，两次参观的读数会同步更新。红圈标出 2 号测点的相对湿度，虚线为二氧化碳浓度。</p>
+   <div class="scan-head"><b id="scanTime"></b><span>图 13、14 · <a data-page="118">第 118 页 ↗</a></span></div>
+   <div id="scans"></div>
+   <input type="range" id="scanWhen" aria-label="移动原图上的两个读数点" min="-90" max="180" step="5" value="30">
+   <p class="caption">红线括出选取的时间范围。关掉原图，主图会停在你刚刚选中的时刻。</p>
+   <details><summary>曲线是怎么读出来的？</summary>
+    <p>采用第 118 页图 13、14 中的 RH Sensor #2 实线，以各图标注离场附近的湿度峰顶为零点，截取前 90 分钟到后 180 分钟。研究报告称监测间隔为 5 分钟。网页按横轴每约 5 分钟读一次印刷图，按各自纵轴换算。估读点不等于仪器原始数据。</p>
+    <p>主图两行纵轴都跨 15 个百分点，起点分别为 40% 和 20%。曲线连接估读点，数字舍入到最接近的 0.5 个百分点，变化量按显示值相减。小幅波动需谨慎解读。参观区间依表 2 的时长从零点回推，入场与离场各需约两分钟。</p>
+    <p>点击「以此刻为起点」可固定一个读数，再拖动日轮，比较任意两个时点。关闭原图后继续保留所选时间。</p>
+    <a href="assets/monitoring/day.png" target="_blank" rel="noopener">查看完整双图 ↗</a>
+   </details>
+   <details><summary>谁进了墓室？两次参观有什么不同？</summary>
+    <p>参加者是当地守卫与埃及文物部门检查员，他们模拟游客在主墓室内走动。此处对照表 2 的前两次实验。研究者也记录了次日的临时进入，长期恢复过程受到干扰。</p>
+    <img loading="lazy" src="assets/monitoring/table.png" alt="表 2，前两次实验分别为 37 人 30 分钟与 21 人 60 分钟。">
+    <p><a data-page="114">实验表，第 114 页 ↗</a>　<a data-page="115">人员与过程，第 115 页 ↗</a>　<a data-page="116">限制，第 116 页 ↗</a></p>
+   </details>
+   <details><summary>为什么一月通风更快？</summary>
+    <p>研究者根据人群离开后、门还开着时二氧化碳浓度的下降，估算出主墓室的空气交换量。八月约 24 立方米/小时，一月约 338 立方米/小时。较冷的室外空气容易沿入口下沉，暖空气则更容易停在墓室上方。这些估算限于当次实验条件。</p>
+    <img loading="lazy" src="assets/monitoring/open-door.png" alt="报告第 117 页表 5，三次空气交换量依次为每小时 24、338 和 114 立方米。">
+    <a data-page="117">表 5 与通风解释，第 117 页 ↗</a>
+   </details>
+   <details><summary>水分残留时间有什么依据？</summary>
+    <p>以下比例直接取自报告末段。报告只给出一月降到 5% 的时间上限，因此显示为「不到 2.5 天」。</p>
+    <img loading="lazy" src="assets/monitoring/note.png" alt="八月三天后剩 47%，十二天后剩 5%。一月一天后剩 30%，不到两天半降至 5%。">
+    <img loading="lazy" src="assets/monitoring/materials.png" alt="第 119 页，材料如何吸收和释放水分。">
+    <a data-page="119">水分去向，第 119 页 ↗</a>
+   </details>
+   <p class="credit">Shin Maekawa, “Environmental Monitoring at the Tomb of Nefertari”, <i>Art and Eternity</i>, Getty Conservation Institute, 1993, pp. 106–119. <a target="_blank" rel="noopener" href="https://www.getty.edu/publications-reports/item/2413E6">Getty 出版记录 ↗</a></p>
+ </div>
+</dialog>
+</body>
+</html>

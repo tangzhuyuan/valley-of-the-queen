@@ -1,0 +1,668 @@
+{
+  "sources": [
+    "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+    "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+    "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+    "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf"
+  ],
+  "locations": {
+    "inner": {
+      "t": "44",
+      "room": "B",
+      "title": "第一走廊",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "inner-to-p44ba",
+          "target": "p44ba",
+          "yaw": 7,
+          "pitch": -21,
+          "label": "东南侧室"
+        },
+        {
+          "kind": "scene",
+          "id": "inner-to-p44bb",
+          "target": "p44bb",
+          "yaw": -173,
+          "pitch": -4,
+          "label": "西北侧室"
+        },
+        {
+          "kind": "scene",
+          "id": "inner-to-p44c",
+          "target": "p44c",
+          "yaw": 97,
+          "pitch": 1,
+          "label": "拱顶主墓室"
+        }
+      ],
+      "sub": "跟着法老与王子走到岔口，转入两间侧室。"
+    },
+    "p44ba": {
+      "t": "44",
+      "room": "Ba",
+      "title": "东南侧室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p44ba-to-inner",
+          "target": "inner",
+          "yaw": 178,
+          "pitch": -13,
+          "label": "第一走廊"
+        }
+      ],
+      "sub": "站在两幅相背的坐像前，看王子独自面见诸神。"
+    },
+    "p44bb": {
+      "t": "44",
+      "room": "Bb",
+      "title": "西北侧室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p44bb-to-inner",
+          "target": "inner",
+          "yaw": 179,
+          "pitch": -9,
+          "label": "第一走廊"
+        }
+      ],
+      "sub": "在另一组对称构图里，找出变化的神祇。"
+    },
+    "p44c": {
+      "t": "44",
+      "room": "C",
+      "title": "拱顶主墓室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p44c-to-inner",
+          "target": "inner",
+          "yaw": 178,
+          "pitch": -14,
+          "label": "第一走廊"
+        },
+        {
+          "kind": "scene",
+          "id": "p44c-to-p44d",
+          "target": "p44d",
+          "yaw": -2,
+          "pitch": -5,
+          "label": "重生之室"
+        }
+      ],
+      "sub": "仰看拱顶，再低头辨认石棺坑。"
+    },
+    "p44d": {
+      "t": "44",
+      "room": "D",
+      "title": "重生之室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p44d-to-p44c",
+          "target": "p44c",
+          "yaw": 178,
+          "pitch": -10,
+          "label": "拱顶主墓室"
+        }
+      ],
+      "sub": "走到主轴尽头，寻找画面中缺席的人。"
+    },
+    "passage": {
+      "t": "55",
+      "room": "B",
+      "title": "彩绘前厅",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "passage-to-p55ba",
+          "target": "p55ba",
+          "yaw": 162,
+          "pitch": -5,
+          "label": "线稿侧室"
+        },
+        {
+          "kind": "scene",
+          "id": "passage-to-p55c",
+          "target": "p55c",
+          "yaw": 0,
+          "pitch": -8,
+          "label": "守门神墓室"
+        }
+      ],
+      "sub": "从长羽辨认王子，向右转入未完成的侧室。"
+    },
+    "p55ba": {
+      "t": "55",
+      "room": "Ba",
+      "title": "线稿侧室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p55ba-to-passage",
+          "target": "passage",
+          "yaw": 179,
+          "pitch": -9,
+          "label": "彩绘前厅"
+        }
+      ],
+      "sub": "沿浅色灰泥转动视角，辨认留下的人物轮廓。"
+    },
+    "p55c": {
+      "t": "55",
+      "room": "C",
+      "title": "守门神墓室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p55c-to-passage",
+          "target": "passage",
+          "yaw": 178,
+          "pitch": -14,
+          "label": "彩绘前厅"
+        },
+        {
+          "kind": "scene",
+          "id": "p55c-to-p55ca",
+          "target": "p55ca",
+          "yaw": 131,
+          "pitch": -5,
+          "label": "素壁侧室"
+        },
+        {
+          "kind": "scene",
+          "id": "p55c-to-p55d",
+          "target": "p55d",
+          "yaw": -2,
+          "pitch": -8,
+          "label": "石棺后室"
+        }
+      ],
+      "sub": "左右两壁各画两道门，石棺也曾在这里。"
+    },
+    "p55ca": {
+      "t": "55",
+      "room": "Ca",
+      "title": "素壁侧室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p55ca-to-p55c",
+          "target": "p55c",
+          "yaw": 178,
+          "pitch": -11,
+          "label": "守门神墓室"
+        }
+      ],
+      "sub": "观察石面与门框之间的装饰差别。"
+    },
+    "p55d": {
+      "t": "55",
+      "room": "D",
+      "title": "石棺后室",
+      "doors": [
+        {
+          "kind": "scene",
+          "id": "p55d-to-p55c",
+          "target": "p55c",
+          "yaw": 177,
+          "pitch": -10,
+          "label": "守门神墓室"
+        }
+      ],
+      "sub": "越过最后一道门，绕视红色花岗岩石棺。"
+    }
+  },
+  "records": [
+    {
+      "tomb": "QV44",
+      "room": "B",
+      "title": "第一走廊",
+      "topic": "星空下的走廊",
+      "body": "天花板绘满星辰。沿着星空下方连续的饰带移动视线，走廊两侧各有一处通向侧室的开口。",
+      "source": "ARCE/VOQ.01391",
+      "url": "https://thebanmappingproject.com/images/arcevoq01391jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "走廊档案",
+      "record": "C00775",
+      "yaw": 3,
+      "pitch": 54
+    },
+    {
+      "tomb": "QV44",
+      "room": "B",
+      "title": "第一走廊",
+      "topic": "谁走在前面",
+      "body": "在主轴的献礼画面中，拉美西斯三世往往走在前面。进入任一侧室，再看看站在诸神面前的人是谁。",
+      "source": "ARCE/VOQ.01882",
+      "url": "https://thebanmappingproject.com/images/arcevoq01882jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": "p44ba",
+      "comparison": "走廊档案",
+      "record": "C01862",
+      "yaw": -130,
+      "pitch": -22
+    },
+    {
+      "tomb": "QV44",
+      "room": "Ba",
+      "title": "东南侧室",
+      "topic": "相背的奥西里斯",
+      "body": "东南壁上，奥西里斯以两尊坐像出现。沿画面向两侧读，奈芙蒂斯在左，伊西斯在右，各自向神致意。",
+      "source": "ARCE/VOQ.01423",
+      "url": "https://thebanmappingproject.com/images/arcevoq01423jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "同墓题材对照",
+      "record": "C00821",
+      "yaw": -18,
+      "pitch": 5
+    },
+    {
+      "tomb": "QV44",
+      "room": "Ba",
+      "title": "东南侧室",
+      "topic": "独自礼拜的王子",
+      "body": "在侧壁，王子直接面向诸神。尽管仍留着象征年少的侧发辫，他在这里已亲自承担礼仪。",
+      "source": "ARCE/VOQ.01420",
+      "url": "https://thebanmappingproject.com/images/arcevoq01420jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": "inner",
+      "comparison": "同墓题材对照",
+      "record": "C00786",
+      "yaw": 88,
+      "pitch": 1
+    },
+    {
+      "tomb": "QV44",
+      "room": "Ba",
+      "title": "东南侧室",
+      "topic": "阿努比斯与伊姆塞提",
+      "body": "原址照片中可见王子面对阿努比斯与伊姆塞提。将这张照片与长廊上的父子同行场面并看，人物关系的变化比服饰更显眼。",
+      "source": "ARCE/VOQ.01885",
+      "url": "https://thebanmappingproject.com/images/arcevoq01885jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "同墓题材对照",
+      "record": "B00237",
+      "yaw": -89,
+      "pitch": 3
+    },
+    {
+      "tomb": "QV44",
+      "room": "Bb",
+      "title": "西北侧室",
+      "topic": "两位女神的礼拜",
+      "body": "西北壁同样分作两组。测绘项目的房间说明将两位受礼者辨认为奥西里斯和普塔－索卡尔，但其中一张图注把两者均称作奥西里斯。这里保留两种记录。",
+      "source": "ARCE/VOQ.01445",
+      "url": "https://thebanmappingproject.com/images/arcevoq01445jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": "p44ba",
+      "comparison": "同墓题材对照",
+      "record": "C00783",
+      "yaw": -24,
+      "pitch": 4
+    },
+    {
+      "tomb": "QV44",
+      "room": "Bb",
+      "title": "西北侧室",
+      "topic": "王子面向众神",
+      "body": "这间侧室也没有法老代行礼仪。看原址照片中一列神明的头部与服饰，王子面对的是一组受礼者。",
+      "source": "ARCE/VOQ.01887",
+      "url": "https://thebanmappingproject.com/images/arcevoq01887jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "同墓题材对照",
+      "record": "MAFM_0139",
+      "yaw": -85,
+      "pitch": 1
+    },
+    {
+      "tomb": "QV44",
+      "room": "Bb",
+      "title": "西北侧室",
+      "topic": "低顶上的缺损",
+      "body": "记录显示低矮的顶面有几处彩绘灰泥脱落。图中蓝色和裂纹为场景演绎，实际保存情况见测绘项目的 Bb 室记录。",
+      "source": "分室记录",
+      "url": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "同墓题材对照",
+      "record": "FMMA0753",
+      "yaw": 20,
+      "pitch": 48
+    },
+    {
+      "tomb": "QV44",
+      "room": "C",
+      "title": "拱顶主墓室",
+      "topic": "拱起的顶面",
+      "body": "越过门槛，平直的走廊顶面变成浅拱。测绘图注 4 标出了拱顶，配合地面的石棺坑，可以辨认这段长廊的安葬功能。",
+      "source": "测绘原图",
+      "url": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "主墓室档案",
+      "record": "C00816",
+      "yaw": 1,
+      "pitch": 40
+    },
+    {
+      "tomb": "QV44",
+      "room": "C",
+      "title": "拱顶主墓室",
+      "topic": "石棺坑与后期木棺",
+      "body": "岩地凿有放置石棺的坑。发掘时还发现了大量后期木棺，反映出这里后来又被用作葬地。打开旧照片，看看木棺曾如何占据空间。",
+      "source": "ARCE/VOQ.01459",
+      "url": "https://thebanmappingproject.com/images/arcevoq01459jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "主墓室档案",
+      "record": "C00822",
+      "yaw": -2,
+      "pitch": -35
+    },
+    {
+      "tomb": "QV44",
+      "room": "C",
+      "title": "拱顶主墓室",
+      "topic": "没有继续开凿的门洞",
+      "body": "两边的浅凹处很像入口。实测图注 5 将它们标为未凿完的侧室，所以这里没有可以继续走入的完整房间。",
+      "source": "ARCE/VOQ.01481",
+      "url": "https://thebanmappingproject.com/images/arcevoq01481jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "前厅侧室入口对照",
+      "record": "FMMA0753",
+      "yaw": -50,
+      "pitch": 0
+    },
+    {
+      "tomb": "QV44",
+      "room": "C",
+      "title": "拱顶主墓室",
+      "topic": "穿过冥界之门",
+      "body": "壁画取材于《亡灵书》第145、146章。国王又回到王子前方，带他穿越一道道由神祇守护的门。",
+      "source": "ARCE/VOQ.01889",
+      "url": "https://thebanmappingproject.com/images/arcevoq01889jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": "p55c",
+      "comparison": "主墓室人物对照",
+      "record": "MAFM_0139",
+      "yaw": 83,
+      "pitch": 8
+    },
+    {
+      "tomb": "QV44",
+      "room": "D",
+      "title": "重生之室",
+      "topic": "后壁的双重场景",
+      "body": "西南壁上，伊西斯和奈特在一侧，奈芙蒂斯和塞尔凯特在另一侧，围绕两尊奥西里斯。回到东南侧室，可以看到另一种双幅布局。",
+      "source": "ARCE/VOQ.01894",
+      "url": "https://thebanmappingproject.com/images/arcevoq01894jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": "p44ba",
+      "comparison": "后室壁画",
+      "record": "C00783",
+      "yaw": 0,
+      "pitch": 2
+    },
+    {
+      "tomb": "QV44",
+      "room": "D",
+      "title": "重生之室",
+      "topic": "谁替王子献礼",
+      "body": "这间内室的装饰围绕太阳与重生展开。墓主人没有出现在画面中，法老代他向神明献礼。原址图中可见拉美西斯三世向托特等神献器。",
+      "source": "ARCE/VOQ.01893",
+      "url": "https://thebanmappingproject.com/images/arcevoq01893jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "后室壁画",
+      "record": "C00813",
+      "yaw": -109,
+      "pitch": 2
+    },
+    {
+      "tomb": "QV44",
+      "room": "D",
+      "title": "重生之室",
+      "topic": "回望门旁的守护者",
+      "body": "门所在的东北壁上，犬科动物和狮子卧在神龛上方。此处为主题对照，具体造型请看原址图。",
+      "source": "ARCE/VOQ.01553",
+      "url": "https://thebanmappingproject.com/images/arcevoq01553jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf",
+      "related": null,
+      "comparison": "后室壁画",
+      "record": "C01859",
+      "yaw": 116,
+      "pitch": -4
+    },
+    {
+      "tomb": "QV55",
+      "room": "B",
+      "title": "彩绘前厅",
+      "topic": "父子拜见哈托尔",
+      "body": "法老在前，手持长羽的王子跟在身后。前厅里不同神明依次迎接他们，献礼的主角始终是父亲。",
+      "source": "ARCE/VOQ.01764",
+      "url": "https://thebanmappingproject.com/images/arcevoq01764jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "p55ba",
+      "comparison": "前厅壁画",
+      "record": "C00784",
+      "yaw": 67,
+      "pitch": -4
+    },
+    {
+      "tomb": "QV55",
+      "room": "Ba",
+      "title": "线稿侧室",
+      "topic": "停在轮廓的一笔",
+      "body": "测绘档案记下了少量人物线稿。这里的线条是示意，人物身份和轮廓不能从模拟画面断定。回到彩绘前厅，比较线条和色块分别承担了什么作用。",
+      "source": "ARCE/VOQ.01790",
+      "url": "https://thebanmappingproject.com/images/arcevoq01790jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "passage",
+      "comparison": "前厅对照 · 非侧室线稿",
+      "record": "C00820",
+      "yaw": -102,
+      "pitch": 5
+    },
+    {
+      "tomb": "QV55",
+      "room": "Ba",
+      "title": "线稿侧室",
+      "topic": "灰泥下的工序",
+      "body": "岩室已开凿完毕，墙面也已抹灰。未完成的是装饰。底比斯测绘项目分别记录开凿与装饰状态，能让我们分清这两件事。",
+      "source": "ARCE/VOQ.01782",
+      "url": "https://thebanmappingproject.com/images/arcevoq01782jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": null,
+      "comparison": "前厅对照 · 非侧室线稿",
+      "record": "C00771",
+      "yaw": -53,
+      "pitch": -5
+    },
+    {
+      "tomb": "QV55",
+      "room": "Ba",
+      "title": "线稿侧室",
+      "topic": "另一间侧室留下了什么",
+      "body": "前厅侧室有少量线描。更深处的 Ca 室同样已凿成，记录却写明没有装饰。两间房都是浅色墙面，制作进度并不相同。",
+      "source": "ARCE/VOQ.01785",
+      "url": "https://thebanmappingproject.com/images/arcevoq01785jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "p55ca",
+      "comparison": "前厅对照 · 非侧室线稿",
+      "record": "C00820",
+      "yaw": 98,
+      "pitch": 1
+    },
+    {
+      "tomb": "QV55",
+      "room": "C",
+      "title": "守门神墓室",
+      "topic": "西北壁 · 第五与第六门",
+      "body": "沿入口向内看，右手边的守门神对应《亡灵书》第145章第五与第六门。画里的门属于来世旅程，真正的侧门则通向 Ca 室。",
+      "source": "ARCE/VOQ.01899",
+      "url": "https://thebanmappingproject.com/images/arcevoq01899jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": null,
+      "comparison": "西壁守门神对照",
+      "record": "MAFM_0143",
+      "yaw": 76,
+      "pitch": 3
+    },
+    {
+      "tomb": "QV55",
+      "room": "C",
+      "title": "守门神墓室",
+      "topic": "东南壁 · 第七与第八门",
+      "body": "左壁把同一篇章延续到第七与第八门。把两面墙连起来读，四道关口构成一段旅程。",
+      "source": "ARCE/VOQ.01902",
+      "url": "https://thebanmappingproject.com/images/arcevoq01902jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "p44c",
+      "comparison": "同室门神题材对照",
+      "record": "C00779",
+      "yaw": -83,
+      "pitch": 4
+    },
+    {
+      "tomb": "QV55",
+      "room": "C",
+      "title": "守门神墓室",
+      "topic": "原来的石棺位置",
+      "body": "这条长廊其实是主墓室。石棺发现于 C 室，后来移至尽头的 D 室。热点只标示发现房间，确切落点没有按比例复原。",
+      "source": "分室记录",
+      "url": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "p55d",
+      "comparison": "主墓室档案",
+      "record": "C00815",
+      "yaw": 0,
+      "pitch": -32
+    },
+    {
+      "tomb": "QV55",
+      "room": "C",
+      "title": "守门神墓室",
+      "topic": "通往后室的门楣",
+      "body": "展开的翅膀横跨门框。对照照片，能看到带翼日盘和眼镜蛇纹样。门后的墙面却没有延续这里的彩绘。",
+      "source": "ARCE/VOQ.01901",
+      "url": "https://thebanmappingproject.com/images/arcevoq01901jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": null,
+      "comparison": "主墓室档案",
+      "record": "C00818",
+      "yaw": -1,
+      "pitch": 19
+    },
+    {
+      "tomb": "QV55",
+      "room": "Ca",
+      "title": "素壁侧室",
+      "topic": "已凿成的素壁",
+      "body": "房间开凿完成，未施装饰。画面上的凿痕和光影是模拟效果，不能据此判断工具或施工年代。",
+      "source": "分室记录",
+      "url": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "p55ba",
+      "comparison": "同墓门洞对照 · 非 Ca 室",
+      "record": "C00776",
+      "yaw": -22,
+      "pitch": 4
+    },
+    {
+      "tomb": "QV55",
+      "room": "Ca",
+      "title": "素壁侧室",
+      "topic": "门内与门外",
+      "body": "从主墓室进入这里时穿过的 Ca 门，门楣上有翼日盘，门侧还有拉美西斯三世的头衔。有装饰的入口通往一间没有装饰的屋子。",
+      "source": "ARCE/VOQ.01804",
+      "url": "https://thebanmappingproject.com/images/arcevoq01804jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "p55c",
+      "comparison": "同墓门洞对照 · 非 Ca 室",
+      "record": "C00820",
+      "yaw": 35,
+      "pitch": -7
+    },
+    {
+      "tomb": "QV55",
+      "room": "D",
+      "title": "石棺后室",
+      "topic": "移来的花岗岩石棺",
+      "body": "这具人形石棺以红色花岗岩制成。如今它位于 D 室，发掘记录却把发现地点指向 C 室。现陈列位置与原来的安葬空间需要分开理解。",
+      "source": "ARCE/VOQ.01847",
+      "url": "https://thebanmappingproject.com/images/arcevoq01847jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "p55c",
+      "comparison": "石棺出土原位 · 主墓室",
+      "record": "C00780",
+      "yaw": 2,
+      "pitch": -15
+    },
+    {
+      "tomb": "QV55",
+      "room": "D",
+      "title": "石棺后室",
+      "topic": "没有彩绘的后室",
+      "body": "最深处的室内没有装饰。测绘图将石棺的尺寸和位置标作近似值，因此这里保留了空间关系，不据全景推算实际尺度。",
+      "source": "ARCE/VOQ.01843",
+      "url": "https://thebanmappingproject.com/images/arcevoq01843jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": null,
+      "comparison": "后室入口档案",
+      "record": "C00776",
+      "yaw": -32,
+      "pitch": 5
+    },
+    {
+      "tomb": "QV55",
+      "room": "D",
+      "title": "石棺后室",
+      "topic": "从石棺回望入口",
+      "body": "站在石棺一端向外看，门框层层套叠。档案照片从这里一直望向入口，正好能看清这座墓的直线主轴。",
+      "source": "ARCE/VOQ.01846",
+      "url": "https://thebanmappingproject.com/images/arcevoq01846jpg",
+      "section": "https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef",
+      "plan": "https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf",
+      "related": "passage",
+      "comparison": "石棺出土原位 · 主墓室",
+      "record": "C00774",
+      "yaw": 100,
+      "pitch": 1
+    }
+  ]
+}
