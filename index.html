@@ -487,8 +487,8 @@ body{font-family:var(--museum-text)}
   #quest-start{font-size:12px}
 }
 body, body * { font-family: var(--museum-hero-title) !important; }</style><link rel="stylesheet" href="./museum/visit.css"><link rel="preload" as="image" href="./museum/assets/arrival-passage.png"><link rel="preload" as="image" href="./museum/assets/qv66-stair.png">
-</head>
-<body>
+<link rel="stylesheet" href="./museum/nile-nav.css"></head>
+<body><script src="./museum/nile-nav.js" data-page="visit"></script>
   <main id="stage" data-state="booting" tabindex="0" aria-label="古埃及展室全景，点灯后可拖动查看">
     <img id="poster" alt="展室静态全景" hidden>
     <div id="panorama" aria-label="全景画面"></div>
@@ -508,9 +508,8 @@ body, body * { font-family: var(--museum-hero-title) !important; }</style><link 
       <small id="lamp-hint"><span>移动鼠标探看壁画</span><span>滑动手指探看壁画</span>，点燃油灯照亮墓室</small>
     </section>
     <header id="hud" hidden>
-      <div class="chapter"><span class="eyebrow" id="scene-index"></span><h2 id="scene-title"></h2><p id="scene-subtitle"></p>
+      <div class="chapter"><span class="eyebrow" id="scene-index"></span><div class="chapter-title"><h2 id="scene-title"></h2><button id="history" type="button">本室解读</button></div><p id="scene-subtitle"></p>
       <button id="quest-reopen" type="button" aria-controls="archive-quest" aria-expanded="false" hidden>唤醒档案</button></div>
-      <button id="history" type="button">本室解读</button>
     </header>
     <div id="waiting" role="status" aria-live="polite"><span id="waiting-text">正在加载全景</span><span class="loading-track" aria-hidden="true"></span></div>
     <div class="bottom-ui" id="controls" hidden>
@@ -524,7 +523,6 @@ body, body * { font-family: var(--museum-hero-title) !important; }</style><link 
           <button id="fullscreen" type="button" aria-label="全屏展示">⛶</button>
         </div>
       </div>
-      <nav id="scenes" aria-label="选择展室"></nav>
     </div>
     <details id="pr-plan" hidden><summary><span>王子墓平面图</span><strong aria-live="polite"></strong></summary><div id="pr-drawing"></div></details><footer class="source-line"><span id="provenance">取材自王后谷 · AI 生成全景</span><button id="about" type="button">素材说明</button></footer>
     <p id="notice" role="status" aria-live="polite" hidden></p>
@@ -686,20 +684,28 @@ body, body * { font-family: var(--museum-hero-title) !important; }</style><link 
   </section>
   </main>
 
-<nav id="visit-nav" aria-label="参观导航" hidden>
-  <select id="tomb-menu" aria-label="切换墓葬"><option value="" disabled selected>切换墓葬</option><option value="passage">QV55 · 阿蒙赫尔赫普谢夫王子墓</option><option value="front">QV66 · 奈菲尔塔莉王后墓</option><option value="inner">QV44 · 卡埃姆瓦塞特王子墓</option></select>
-  <button id="visit-surface" type="button">地表</button>
-  <button id="visit-open-gallery" type="button">数字壁画馆</button>
+<nav id="tomb-rail" aria-label="切换墓葬" hidden>
+  <button type="button" id="tomb-toggle" aria-expanded="true" aria-controls="tomb-choices">
+    <svg class="rail-gate" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M1 21h26M2 21 4 6h7v15m6 0V6h7l2 15M3.2 3h8.6m4.4 0h8.6M11 10h6m-6 3h6M7.5 10v6m13-6v6"/>
+    </svg>
+    <span>切换墓葬</span>
+    <svg class="rail-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  </button>
+  <div id="tomb-choices"><div class="rail-list">
+    <button type="button" data-tomb="passage"><small>QV 55</small><span>阿蒙赫尔赫普谢夫王子墓</span></button>
+    <button type="button" data-tomb="front"><small>QV 66</small><span>奈菲尔塔莉王后墓</span></button>
+    <button type="button" data-tomb="inner"><small>QV 44</small><span>卡埃姆瓦塞特王子墓</span></button>
+  </div></div>
 </nav>
 <section id="visit-entry" aria-labelledby="visit-title" data-location="outside">
   <div class="visit-landscape" id="visit-landscape" aria-hidden="true"></div>
-  <header class="visit-top"><span>埃及 <i></i> 王后谷</span><nav class="entry-tools" aria-label="王后谷专题"><button id="visit-gallery-outside" type="button">数字壁画馆</button><a href="./museum/atlas.html">壁画研究</a><a href="./museum/gods.html">众神之间</a><a href="./museum/air.html">水汽去哪了</a></nav></header>
+  <header class="visit-top"><span>埃及 <i></i> 王后谷</span></header>
   <div class="visit-copy">
     <p class="visit-position" id="visit-position">01 / 地表</p>
     <h1 id="visit-title" tabindex="-1">走进王后谷</h1>
     <p id="visit-description">沿着石阶走进王后与王子的墓室，看古埃及人如何把来世画在墙上。</p>
     <button id="visit-forward" type="button">开始</button>
-    <button id="visit-back" type="button" hidden>返回谷地</button>
 
   </div>
   <div id="visit-walk" hidden>
@@ -758,10 +764,6 @@ body, body * { font-family: var(--museum-hero-title) !important; }</style><link 
 
 <section id="qv66-station" aria-labelledby="qv66-station-title" tabindex="-1" hidden>
   <div id="qv66-view" tabindex="0"></div>
-  <div class="qv66-top">
-    <p>奈菲尔塔莉王后墓</p>
-    <div><button type="button" id="qv66-gallery">数字壁画馆</button> <button type="button" id="qv66-leave">返回王后谷</button></div>
-  </div>
   <div class="qv66-story">
     <p class="qv66-level" id="qv66-level"></p>
     <h2 id="qv66-station-title"></h2>
@@ -1290,8 +1292,7 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
   const gate = get('visit-entry');
   const stage = get('stage');
   const forward = get('visit-forward');
-  const back = get('visit-back');
-  const nav = get('visit-nav');
+  const nav = get('tomb-rail');
   const gallery = get('visit-gallery');
   const inspector = get('visit-image');
   const imageFrame = get('visit-image-frame');
@@ -1301,7 +1302,7 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
   let activePhoto = null;
   let gridBuilt = false;
   let walkProgress = 0;
-  let finishWalk;
+  let finishWalk, stepTimer, arriveTimer;
   let entered = false;
   let lastTouchY;
   let drawStairs;
@@ -1343,7 +1344,7 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
       : '沿着石阶走进王后与王子的墓室，看古埃及人如何把来世画在墙上。';
     forward.hidden = passage;
 
-    back.hidden = !passage;
+    if (!gallery.open) NileNav.current(passage ? 'panorama' : 'home');
     get('visit-walk').hidden = !passage;
     get('visit-credit').textContent = passage ? '王后谷 · AI 石阶步行示意' : '王后谷 · AI 场景演绎';
   }
@@ -1351,25 +1352,23 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
   function step(advance) {
     if (forward.disabled || gate.dataset.arriving !== undefined) return;
     forward.disabled = true;
-    back.disabled = true;
     gate.dataset.moving = '';
-    setTimeout(() => {
+    stepTimer = setTimeout(() => {
       advance();
       delete gate.dataset.moving;
       forward.disabled = false;
-      back.disabled = false;
     }, reduce.matches ? 0 : 900);
   }
 
   function arrive() {
     entered = true;
     gate.dataset.arriving = '';
-    setTimeout(() => {
+    arriveTimer = setTimeout(() => {
       stage.inert = false;
       gate.hidden = true;
       const dark = stage.dataset.state === 'dark';
       nav.hidden = !['exploring','fallback'].includes(stage.dataset.state);
-      (dark ? get('light') : stage).focus({preventScroll:true});
+      if (!gallery.open) (dark ? get('light') : stage).focus({preventScroll:true});
       drawStairs?.dispose();
       drawStairs=null;
       document.dispatchEvent(new Event('visit-enter-interior'));
@@ -1387,10 +1386,16 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
     if (walkProgress === 1) finishWalk = setTimeout(arrive, reduce.matches ? 0 : 340);
   }
 
-  forward.addEventListener('click', () => step(() => {
-    setEntry(true);
-    get('visit-title').focus();
-  }));
+  function beginTour() {
+    if (entered || gate.dataset.location === 'passage' || forward.disabled) return;
+    NileNav.current('panorama');
+    markRoute('#panorama');
+    step(() => {
+      setEntry(true);
+      if (!gallery.open) get('visit-title').focus();
+    });
+  }
+  forward.addEventListener('click', beginTour);
 
   gate.addEventListener('wheel', event => {
     if (gate.dataset.location !== 'passage' || event.ctrlKey) return;
@@ -1417,16 +1422,19 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
   }, {passive: false});
   get('visit-step-next').addEventListener('click', () => walk(.1));
   get('visit-step-back').addEventListener('click', () => walk(-.1));
-  back.addEventListener('click', () => { if (!entered) { setEntry(false); forward.focus(); } });
-  get('visit-surface').addEventListener('click', () => {
-    document.dispatchEvent(new Event('visit-return-surface'));
-    get('close-mural').click();
+  function returnToSurface() {
+    clearTimeout(stepTimer);
+    clearTimeout(arriveTimer);
+    delete gate.dataset.moving;
+    forward.disabled = false;
+    if (entered) document.dispatchEvent(new Event('visit-return-surface'));
     stage.inert = true;
     nav.hidden = true;
     setEntry(false);
     gate.hidden = false;
-    forward.focus();
-  });
+    markRoute('');
+    forward.focus({preventScroll:true});
+  }
 
   function resetZoom(zoomed) {
     imageFrame.classList.toggle('visit-zoomed', zoomed);
@@ -1505,20 +1513,65 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
     gridBuilt = true;
   }
 
+  // Let the gallery borrow the current view without resetting the camera or the staircase.
+  let underGallery = '';
+  function markRoute(hash) {
+    if (location.hash === hash) return;
+    try { history.replaceState(history.state, '', hash || location.href.split('#')[0]); }
+    catch { /* Local file viewers can restrict URL changes. Navigation still works. */ }
+  }
+  function resumeTour() {
+    const touring = entered || gate.dataset.location === 'passage' || forward.disabled;
+    NileNav.current(touring ? 'panorama' : 'home');
+    if (location.hash === '#gallery') markRoute(underGallery || (touring ? '#panorama' : ''));
+  }
   function openGallery() {
+    if (gallery.open) return;
     if (!entered && walkProgress === 1) walk(-.01);
+    queenTour.pauseStairs();
+    stopRotation();
+    underGallery = location.hash === '#gallery' ? '' : location.hash;
     if (!gridBuilt) buildGallery();
     gallery.showModal();
-    get('visit-gallery-close').focus();
+    NileNav.current('gallery');
+    markRoute('#gallery');
+    get('visit-gallery-close').focus({preventScroll:true});
+  }
+  function goTo(destination) {
+    if (inspector.open) inspector.close();
+    if (destination === 'gallery') return openGallery();
+    if (gallery.open) { gallery.close(); resumeTour(); }
+    if (destination === 'home') return returnToSurface();
+    if (destination === 'panorama') {
+      if (entered) {
+        closeMuralReading();
+        if (stage.dataset.state === 'dark') get('light').focus({preventScroll:true});
+        else (get('qv66-station').hidden ? stage : get('qv66-station')).focus({preventScroll:true});
+      } else beginTour();
+    }
+  }
+  function attachGuide() {
+    NileNav.bindTour(goTo);
+    gallery.addEventListener('close', () => { if (!gallery.open) resumeTour(); });
+    const route = () => {
+      if (location.hash === '#gallery') goTo('gallery');
+      else if (location.hash === '#panorama') {
+        if (!entered && gate.dataset.location === 'outside' && !forward.disabled) {
+          if (gallery.open) gallery.close();
+          setEntry(true);
+          get('visit-title').focus({preventScroll:true});
+        } else goTo('panorama');
+      } else if (!location.hash && (entered || gallery.open || gate.dataset.location === 'passage')) goTo('home');
+    };
+    window.addEventListener('hashchange', route);
+    route();
   }
 
-  get('visit-gallery-outside').addEventListener('click', openGallery);
-  get('visit-open-gallery').addEventListener('click', openGallery);
-
   return {
+    attachGuide,
     openRecord(id) { const record = localRecords.get(id); if (record) showImage(record); },
     hasEntered() { return entered; },
-    /*archiveStart*/enterArchive(){entered=true;stage.inert=false;gate.hidden=true;nav.hidden=false;},/*archiveEnd*/
+    /*archiveStart*/enterArchive(){entered=true;stage.inert=false;gate.hidden=true;nav.hidden=false;NileNav.current('panorama');},/*archiveEnd*/
     showMural(spot) {
       const ref = spot.reference || '';
       const archiveId = /(?:[?&]photo=|\/collection\/search\/)([A-Z0-9]+)/.exec(ref)?.[1];
@@ -1554,7 +1607,9 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
   const previous = get('qv66-previous');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const mapDetails = get('qv66-map-details');
-  mapDetails.open = !matchMedia('(max-width: 640px), (max-height: 550px)').matches;
+  const compactMap = matchMedia('(max-width: 640px), (max-height: 550px)');
+  mapDetails.open = !compactMap.matches;
+  compactMap.addEventListener('change', event => { if (event.matches) mapDetails.open = false; });
   let stop = '';
   let distance = 0;
   let arrivalTimer;
@@ -1677,11 +1732,9 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
       openRecord(button.dataset.plate);
     });
   }
-  get('qv66-gallery').addEventListener('click', () => {clearTimeout(arrivalTimer);arrivalTimer=null;get('visit-open-gallery').click();});
   next.addEventListener('click', () => show('side'));
   previous.addEventListener('click', () => stop === 'lower' ? show('stair', true) : show('front'));
   get('qv66-stairs').addEventListener('click', () => show('stair'));
-  get('qv66-leave').addEventListener('click', () => get('visit-surface').click());
   for (const button of map.querySelectorAll('[data-map-stop]')) {
     button.addEventListener('click', () => {
       const target = button.dataset.mapStop;
@@ -1693,6 +1746,7 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
   return {
     open() { show('front'); },
     stepIn() { show('stair'); },
+    pauseStairs() { clearTimeout(arrivalTimer); arrivalTimer=null; },
     sceneChanged(id) {
       if (!layer.hidden) return;
       stop = id === 'sky' ? 'lower' : (id === 'front' || id === 'side' ? id : '');
@@ -1911,11 +1965,11 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
     $('intro').hidden = !unlit;
     $('hud').hidden = unlit;
     $('controls').hidden = unlit;
-    if ($('visit-entry').hidden) $('visit-nav').hidden = unlit || value === 'switching';
+    if ($('visit-entry').hidden) $('tomb-rail').hidden = unlit;
     if (unlit) delete stage.dataset.beam;
     $('waiting').hidden = !['booting', 'switching'].includes(value);
     $('light').disabled = !ready || value !== 'dark';
-    $('scenes').querySelectorAll('button').forEach(b => { b.disabled = value === 'switching' || value === 'revealing'; });
+    $('tomb-rail').inert = value === 'switching' || unlit;
     for (const id of ['zoom-in', 'zoom-out', 'reset', 'rotate']) $(id).disabled = value !== 'exploring';
     $('dark').disabled = value === 'fallback' || value === 'switching';
   }
@@ -1943,7 +1997,13 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
     $('provenance').textContent = scene.provenance.statement;
     $('poster').src = scene.panorama;
     $('poster').alt = scene.title + ' · 静态预览';
-    $('scenes').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b.dataset.scene === active)));
+    const tomb = ({'55':'passage','44':'inner'})[prRooms[active]?.t] || 'front';
+    for (const button of $('tomb-rail').querySelectorAll('button[data-tomb]')) {
+      const selected = button.dataset.tomb === tomb;
+      button.disabled = selected;
+      if (selected) button.setAttribute('aria-current','location');
+      else button.removeAttribute('aria-current');
+    }
     $('history').textContent = '本室解读';
     drawPrince(active);
   }
@@ -2060,7 +2120,9 @@ const comparisonCards={"sky":{"奥西里斯":"\u003cdiv class=\"mural-comparison
 
   const prRooms={"inner":{"t":"44","room":"B","title":"第一走廊","doors":[{"kind":"scene","id":"inner-to-p44ba","target":"p44ba","yaw":7,"pitch":-21,"label":"东南侧室"},{"kind":"scene","id":"inner-to-p44bb","target":"p44bb","yaw":-173,"pitch":-4,"label":"西北侧室"},{"kind":"scene","id":"inner-to-p44c","target":"p44c","yaw":97,"pitch":1,"label":"拱顶主墓室"}],"sub":"跟着法老与王子走到岔口，转入两间侧室。"},"p44ba":{"t":"44","room":"Ba","title":"东南侧室","doors":[{"kind":"scene","id":"p44ba-to-inner","target":"inner","yaw":178,"pitch":-13,"label":"第一走廊"}],"sub":"站在两幅相背的坐像前，看王子独自面见诸神。"},"p44bb":{"t":"44","room":"Bb","title":"西北侧室","doors":[{"kind":"scene","id":"p44bb-to-inner","target":"inner","yaw":179,"pitch":-9,"label":"第一走廊"}],"sub":"在另一组对称构图里，找出变化的神祇。"},"p44c":{"t":"44","room":"C","title":"拱顶主墓室","doors":[{"kind":"scene","id":"p44c-to-inner","target":"inner","yaw":178,"pitch":-14,"label":"第一走廊"},{"kind":"scene","id":"p44c-to-p44d","target":"p44d","yaw":-2,"pitch":-5,"label":"重生之室"}],"sub":"仰看拱顶，再低头辨认石棺坑。"},"p44d":{"t":"44","room":"D","title":"重生之室","doors":[{"kind":"scene","id":"p44d-to-p44c","target":"p44c","yaw":178,"pitch":-10,"label":"拱顶主墓室"}],"sub":"走到主轴尽头，寻找画面中缺席的人。"},"passage":{"t":"55","room":"B","title":"彩绘前厅","doors":[{"kind":"scene","id":"passage-to-p55ba","target":"p55ba","yaw":162,"pitch":-5,"label":"线稿侧室"},{"kind":"scene","id":"passage-to-p55c","target":"p55c","yaw":0,"pitch":-8,"label":"守门神墓室"}],"sub":"从长羽辨认王子，向右转入未完成的侧室。"},"p55ba":{"t":"55","room":"Ba","title":"线稿侧室","doors":[{"kind":"scene","id":"p55ba-to-passage","target":"passage","yaw":179,"pitch":-9,"label":"彩绘前厅"}],"sub":"沿浅色灰泥转动视角，辨认留下的人物轮廓。"},"p55c":{"t":"55","room":"C","title":"守门神墓室","doors":[{"kind":"scene","id":"p55c-to-passage","target":"passage","yaw":178,"pitch":-14,"label":"彩绘前厅"},{"kind":"scene","id":"p55c-to-p55ca","target":"p55ca","yaw":131,"pitch":-5,"label":"素壁侧室"},{"kind":"scene","id":"p55c-to-p55d","target":"p55d","yaw":-2,"pitch":-8,"label":"石棺后室"}],"sub":"左右两壁各画两道门，石棺也曾在这里。"},"p55ca":{"t":"55","room":"Ca","title":"素壁侧室","doors":[{"kind":"scene","id":"p55ca-to-p55c","target":"p55c","yaw":178,"pitch":-11,"label":"守门神墓室"}],"sub":"观察石面与门框之间的装饰差别。"},"p55d":{"t":"55","room":"D","title":"石棺后室","doors":[{"kind":"scene","id":"p55d-to-p55c","target":"p55c","yaw":177,"pitch":-10,"label":"守门神墓室"}],"sub":"越过最后一道门，绕视红色花岗岩石棺。"}}, prUrls=["https://thebanmappingproject.com/tombs/qv-44-prince-khaemwaset","https://thebanmappingproject.com/tombs/qv-55-prince-amenherkhepshef","https://thebanmappingproject.com/sites/default/files/plans/QV44_0.pdf","https://thebanmappingproject.com/sites/default/files/plans/QV55_0.pdf"],prNames={"44":"卡埃姆瓦塞特王子墓","55":"阿蒙赫尔赫普谢夫王子墓"};
 const prPlan=$('pr-plan');
-prPlan.open=window.innerWidth>900&&innerHeight>620;
+const compactPlan = matchMedia('(max-width: 900px), (max-height: 620px)');
+prPlan.open = !compactPlan.matches;
+compactPlan.addEventListener('change', event => { if (event.matches) prPlan.open = false; });
 function drawPrince(key){
  const loc=prRooms[key];
  prPlan.hidden=!loc;
@@ -2086,7 +2148,6 @@ function drawPrince(key){
     btn.style.cssText='left:'+x/2.52+'%;top:'+y/3.18+'%;width:'+w/2.52+'%;height:'+h/3.18+'%;';
     if(id===key){btn.setAttribute('aria-current','location');btn.disabled=true}
  }
- $('scenes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.scene===(is44?'inner':'passage'))));
 }
 
   async function start() {
@@ -2103,21 +2164,7 @@ function drawPrince(key){
     }
     document.title = config.title + ' · 古埃及数字博物馆';
     $('intro-title').textContent = config.title;
-    Object.entries(config.scenes).forEach(([id, scene], index) => {
-      const button = document.createElement('button');
-      button.type = 'button'; button.dataset.scene = id;
-      button.dataset.number = String(index + 1).padStart(2, '0');
-      const ring = document.createElement('span');
-      ring.className = 'route-ring';
-      ring.setAttribute('aria-hidden', 'true');
-      const name = document.createElement('span');
-      name.className = 'route-name';
-      name.textContent = scene.title;
-      button.append(ring,name);
-      button.setAttribute('aria-label', '前往' + scene.title);
-      button.addEventListener('click', () => switchScene(id));
-      $('scenes').appendChild(button);
-    });
+
     Object.assign(config.scenes, {"front":{"title":"前厅","panorama":"./images-2/qv66-front-360.png","yaw":6,"pitch":-4,"hfov":98,"subtitle":"拖动环视，点击光点查看档案。","guide":["王后独自坐在棋盘前，身旁却还有另一个“她”。顺着壁画看过去，坐着的人、长着人头的鸟和礼拜者，讲的是同一位王后。","转到有天牛的墙面，找到通往下层的门口。另一扇亮着的门通向东侧室，可以先去看看王后向托特索取了什么。","王后墓上层 B。导览图按测绘关系简化，AI 全景重排了部分图像。原壁位置和构图以档案为准。","https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=C01931"],"provenance":{"statement":"王后谷 · AI 生成全景 · 点击光点对照馆藏"},"hotSpots":[{"id":"queen-E00461-808","kind":"info","title":"王后下棋","label":"王后下棋","record":"E00461","yaw":-16.031567080045107,"pitch":-5.7835400225479106,"body":"奈菲尔塔莉坐在棋盘旁，伸手接近棋子。放眼整幅壁面，还能找到她的「巴」和再次出现、举手礼拜的王后。「巴」是古埃及人理解一个人在死后仍能活动的一种方式，图像常用人首鸟身表现它。","question":"对照档案","observe":"从左侧棋局横向找过去，比较下棋和礼拜时王后的姿势。接着找下方反复排列的纹样。照片让人看到棋局在整组图文里的位置，彩色摹本则更容易看清棋子的形状与王后的衣褶。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/?photo=E00461"},{"id":"queen-548355-961","kind":"info","title":"棋盘与棋子","label":"棋盘与棋子","record":"548355","yaw":15.016910935738451,"pitch":-11.668545659526487,"body":"王后侧身坐着，伸手走棋。白色亚麻长裙、红色棋台和深色棋子把注意力集中在她的动作上。墓室原壁面还画有礼拜的王后与她的「巴」，棋局在更长的丧葬叙事中占据一段。","question":"对照档案","observe":"放大看王后的指尖，也可以比较两组形状不同的棋子。再把注意力移到王后头饰和衣裙边缘。和档案照片相比，这件彩色摹本更便于逐处辨认颜色和细小轮廓，早期照片则保留了棋局周边的整段图文。","reference":"https://www.metmuseum.org/art/collection/search/548355"},{"id":"queen-C01667-1087","kind":"info","title":"人首鸟身的「巴」","label":"人首鸟身的「巴」","record":"C01667","yaw":40.58624577226607,"pitch":-14.509582863585123,"body":"王后先戴冠坐在棋盘前，紧接着出现小神龛上的人首鸟身形象，同一人物后来又以礼拜者的形象出现。","question":"对照档案","observe":"从左向右读同一条图带。王后重复出现，表示叙事推进；人首鸟身的「巴」也是其中的一环。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=C01667"},{"id":"queen-E00537-135","kind":"info","title":"神龛中的奥西里斯","label":"神龛中的奥西里斯","record":"E00537","yaw":-152.6042841037204,"pitch":-1.9278466741826321,"body":"入口附近的画面把礼拜中的奈菲尔塔莉与龛内的奥西里斯并列。","question":"对照档案","observe":"比较龛上带日轮的蛇形装饰和画面边缘的墓门台阶，一张照片既能读图像也能帮助理解壁画在哪里。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=E00537"},{"id":"queen-E00622-414","kind":"info","title":"天牛与阿努比斯","label":"天牛与阿努比斯","record":"E00622","yaw":-95.98647125140924,"pitch":11.46561443066517,"body":"北壁上方可以看到天牛、阿努比斯和成对出现的荷鲁斯四子，中央一带则书写《亡灵书》第17章。","question":"对照档案","observe":"从大动物轮廓开始找：天牛的大身形和卧着的阿努比斯很容易区分。再观察人物如何排列成组。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=E00622"},{"id":"queen-E00506-506","kind":"info","title":"北壁的通道口","label":"北壁的通道口","record":"E00506","yaw":-77.31679819616686,"pitch":-6.7981961668545665,"body":"照片把壁画和真正的通道口保存在同一画面内。通向主墓室的下行通道从前厅北侧进入。","question":"对照档案","observe":"从门洞抬头找荷鲁斯与荷鲁斯四子。门口和画面是一体设计的，可以对照本站的平面示意。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=E00506"},{"id":"portal-stair","kind":"scene","title":"沿石阶下行","label":"沿石阶下行","target":"stair","yaw":-89.89853438556933,"pitch":-26.076662908680944},{"id":"portal-side","kind":"scene","title":"往东侧室","label":"往东侧室","target":"side","yaw":139.21082299887263,"pitch":-18.365276211950388}]},"side":{"title":"东侧室","panorama":"./images-2/qv66-side-360.png","yaw":3,"pitch":-3,"hfov":98,"subtitle":"拖动环视，点击光点查看档案。","guide":["门内有三组很不一样的相遇。朱鹭首的托特面前放着笔具，另一面墙上的阿图姆面前堆着供品。只看人物之间的东西，就能分辨两场仪式。","再转回门边，寻找头顶日轮的羊首神像。两位女神从左右护住他，和王后独自向神举手的场面形成对照。","上层 Ba。北壁托特、东壁供品和西壁羊首神像分别对应第 14、18 和 15 场。全景为示意。","https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=C01931"],"provenance":{"statement":"王后谷 · AI 生成全景 · 点击光点对照馆藏"},"hotSpots":[{"id":"queen-E00616-1113","kind":"info","title":"朱鹭首的托特","label":"朱鹭首的托特","record":"E00616","yaw":45.86245772266065,"pitch":2.5366403607666257,"body":"奈菲尔塔莉站在托特面前。画中两人之间摆着书写用具，还画了一件蛙形物。前厅壁画讲王后如何现身和下棋，东侧这一幕则把注意力转向文字：亡者在来世也需要书写和使用咒语的能力。","question":"对照档案","observe":"先找坐着的朱鹭首托特，再看两人之间的器具和王后身后的文字。把图和前厅的棋局并排看，留意画师怎么用人物之间的一小块空地说明两个人正在做什么。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=E00616"},{"id":"queen-E00616-898","kind":"info","title":"书写用具","label":"书写用具","record":"E00616","tag":"看原画里的器物","yaw":2.232243517474643,"pitch":-8.624577226606533,"body":"全景把笔和卷轴放大在桌面上。看照片中两人之间的空隙，会发现原画还有一件蛙形物。档案把这里的文字认作《亡灵书》第94章开头。王后希望在来世仍能拿起笔，写出需要的文字。","question":"看原画里的器物","observe":"先找坐着的朱鹭首托特，再看两人之间的器具和王后身后的文字。把图和前厅的棋局并排看，留意画师怎么用人物之间的一小块空地说明两个人正在做什么。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=E00616"},{"id":"queen-E00541-709","kind":"info","title":"王后的诵念","label":"王后的诵念","record":"E00541","tag":"同室对照 · 西壁","yaw":-36.12175873731681,"pitch":-8.015783540022554,"body":"这幅全景中，王后举起双手面对托特。对照照片取自同一侧室的西壁，记录的是另一幕诵念。两处都画着王后，文字却分别对应不同篇章。","question":"同室对照 · 西壁","observe":"比较站立姿势和前厅坐着下棋的形象，再从人像转向邻壁文字：古埃及墓画经常靠图像与文字共同讲述。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=E00541"},{"id":"queen-E00468-204","kind":"info","title":"日轮下的羊首神","label":"日轮下的羊首神","record":"E00468","yaw":-138.6020293122886,"pitch":5.377677564825248,"body":"伊西斯与奈芙蒂斯分立两侧，中间是羊首、头戴日轮的木乃伊形神像。","question":"对照档案","observe":"先辨认中心神像的羊首与日轮，再比对两侧的女神。这里并置太阳与冥界意象，与附近书写主题不同。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=E00468"},{"id":"queen-C01637-1504","kind":"info","title":"献给阿图姆的供品","label":"献给阿图姆的供品","record":"C01637","yaw":125.2085682074408,"pitch":3.957158962795944,"body":"王后与坐着的阿图姆之间堆放供品，上方既有王后的献辞也有神的回应。","question":"对照档案","observe":"放大看供品叠放。即使看不到完整人物，也能从物品与铭文理解这一幕是一场有来有往的仪式。","reference":"https://archiviofotografico.museoegizio.it/en/archive/theban-region/valley-of-the-queens/qv-66-tomb-of-nefertari/#:~:text=C01637"},{"id":"portal-front","kind":"scene","title":"返回前厅","label":"返回前厅","target":"front","yaw":-81.17249154453214,"pitch":-15.727170236753096}]}});
     config.scenes.sky.hotSpots.find(s=>s.title==='纸莎草').body += ' 这里的植物纹样来自全景演绎。照片记录了从西附室望向方柱的视角，可用来辨认柱子的位置。';
     config.scenes.sky.hotSpots.push({id:'pillar-view',kind:'info',title:'从西附室回望',label:'从西附室回望',record:'DD00056',yaw:54,pitch:-6,body:'从两根柱子之间望过去，门框里还有另一层空间。老照片的拍摄者站在西附室，镜头越过主墓室的方柱，一直拍到了东附室。',question:'换一个方向',observe:'放大照片，顺着柱边找到最远处的墙。'});
@@ -2151,12 +2198,36 @@ function drawPrince(key){
       document.addEventListener('visit-return-surface',()=>back.remove(),{once:true});
     }
 /*archiveEnd*/
-    $('tomb-menu').addEventListener('change',function(){
-       const id=this.value;this.value='';
-       if(!id||stage.dataset.state==='switching')return;
-       closeMuralReading();
-       if(id==='front')queenTour.open();else navigateQueen(id);
+    // Keep the handle at the same point while the three destinations fold up.
+    const toggle = $('tomb-toggle'), choices = $('tomb-choices');
+    function showTombs(expanded) {
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.title = expanded ? '收起墓葬列表' : '展开墓葬列表';
+      choices.inert = !expanded;
+      $('tomb-rail').classList.toggle('folded', !expanded);
+    }
+    showTombs(true);
+    toggle.addEventListener('click', () => showTombs(toggle.getAttribute('aria-expanded') !== 'true'));
+    $('tomb-rail').addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !choices.inert) {
+        event.stopPropagation();
+        showTombs(false);
+        toggle.focus({preventScroll:true});
+      } else if (event.key === 'ArrowUp' && event.target === toggle) {
+        event.preventDefault();
+        showTombs(true);
+        choices.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+      }
     });
+    $('tomb-rail').addEventListener('click', event => {
+      const target = event.target.closest('button[data-tomb]');
+      if (!target || target.disabled || stage.dataset.state === 'switching') return;
+      closeMuralReading();
+      queenTour.leave();
+      navigateQueen(target.dataset.tomb);
+      stage.focus({preventScroll:true});
+    });
+    visitFeatures.attachGuide();
     sceneUI();
     planHeading = makePlanCompass(config.scenes);
     if (!window.pannellum) { fallback('本地全景引擎未加载。'); return; }
@@ -2289,7 +2360,8 @@ function drawPrince(key){
     }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRotation(); });
-  window.addEventListener('pagehide', () => {
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
     cancelAnimationFrame(compassFrame);
     clearTimeout(loadTimer); clearTimeout(revealTimer); clearTimeout(noticeTimer);
     if (viewer) { viewer.destroy(); viewer = null; }

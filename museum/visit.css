@@ -44,7 +44,7 @@
 }
 #visit-entry[data-location="passage"] #visit-title { font-size: clamp(30px, 5.4vw, 68px); }
 #visit-entry[data-location="passage"] .visit-copy { align-self: start; margin-top: clamp(73px, 18vh, 170px); }
-#visit-entry[data-location="passage"] #visit-back { margin-top: 12px; }
+
 #visit-entry[data-arriving] { pointer-events: none; animation: visit-arriving .43s ease both; }
 @keyframes visit-arriving { 50% { opacity: 1; background: #080503; } to { opacity: 0; } }
 
@@ -114,28 +114,6 @@
 #visit-forward { margin: 24px 10px 0 0; color: #28180e; background: #e7ba82; border-color: #f4d2a5; }
 #visit-forward:hover { background: #ffdbac; }
 #visit-credit { position: absolute; left: clamp(22px, 7vw, 112px); bottom: 20px; }
-
-#visit-nav {
-  position: fixed;
-  z-index: 8;
-  left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  display: flex;
-  gap: 7px;
-  white-space: nowrap;
-}
-
-#visit-nav button, #visit-gallery-outside, #visit-back {
-  color: #fff0d6;
-  background: #201710dc;
-  border-color: #dfb58483;
-  backdrop-filter: blur(6px);
-}
-
-#visit-nav button { min-height: 36px; padding: 5px 13px; font-size: 14px; }
-#visit-nav button:last-child { color: #ffe1ac; border-color: #e9b97db0; }
-#visit-nav button:hover, #visit-gallery-outside:hover, #visit-back:hover { background: #513923; }
 
 #visit-gallery, #visit-image {
   box-sizing: border-box;
@@ -236,8 +214,6 @@
 #quest-welcome, #archive-quest, #quest-reopen, .archive-marker { display: none !important; }
 
 @media (max-width: 700px) {
-  #visit-nav { bottom: max(24px, env(safe-area-inset-bottom)); }
-  #visit-gallery-outside { font-size: 14px; padding: 5px 12px; }
   .visit-exhibit img { height: 150px; }
   #visit-credit { bottom: 6px; font-size: 10px; }
   #visit-entry[data-location="passage"] .visit-copy { margin-top: max(70px, 13vh); }
@@ -418,7 +394,7 @@
 #qv66-caption { font-size: 12px; }
 #qv66-evidence { margin-top: 7px; }
 #qv66-stair-plates { position: absolute; display: flex; gap: 5px; bottom: 112px; left: clamp(14px,5vw,72px); max-width: 62vw; flex-wrap: wrap; }
-body :is(#visit-entry,#qv66-station,#qv66-map,#visit-nav) :is(button,#qv66-evidence) {
+body :is(#visit-entry,#qv66-station,#qv66-map) :is(button,#qv66-evidence) {
   min-height: 30px;
   padding: 4px 9px;
   font-size: 12px;
@@ -449,8 +425,7 @@ body #qv66-map .qv66-plan button { min-height: 22px; padding: 1px 2px; font-size
 #visit-entry[data-location="passage"] .visit-copy{margin-top:clamp(68px,11vh,112px);padding:8px 16px;border-left:2px solid #e3bd85;background:linear-gradient(90deg,#241405bb,transparent);text-shadow:0 2px 4px #30170e}
 #visit-entry[data-location="passage"] #visit-title{font-size:clamp(25px,3.2vw,42px);margin:6px 0}
 #visit-entry[data-location="passage"] #visit-description{font-size:13px}
-#stage:is([data-queen=front],[data-queen=side]) #scenes,
-#stage[data-mural-reading]~#visit-nav,#stage:is([data-state=dark],[data-state=switching])~#qv66-map{display:none}
+#stage:is([data-state=dark],[data-state=switching])~#qv66-map{display:none}
 #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) .marker{min-height:40px;min-width:40px;justify-content:center}
 #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) .marker.info .ring{width:25px;height:25px;border:1px solid #ffe2a4;background:#24150983;color:#ffe6a5;box-shadow:0 0 0 4px #ffd88e24,0 2px 12px #321b0d66;font:24px/22px serif}
 #stage[data-queen] .marker .caption{position:absolute;top:100%;font-size:13px;padding:4px 9px;background:#1a100bdb;border-radius:16px}
@@ -508,13 +483,10 @@ body #qv66-map .qv66-plan button{padding:1px 0;white-space:nowrap;font-size:11px
  #stage[data-queen=lower] #scenes .route-name{font-size:11px;padding:4px 6px}
  #stage[data-queen=lower] #scenes{bottom:37%;padding-inline:12px}
  #stage[data-queen=lower] ~ #qv66-map{bottom:140px}
- #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) #hud{padding-top:16px;padding-inline:14px}
  #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) .chapter h2{font-size:19px}
  #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) #scene-subtitle{font-size:11px}
 }
 @media(max-width:520px){
- #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) .bottom-ui{bottom:55px}
- #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) ~ #visit-nav{bottom:18px}
  #stage:is([data-queen=front],[data-queen=side],[data-queen=lower]) #provenance{bottom:1px;left:10px;font-size:10px}
 }
 
@@ -569,34 +541,21 @@ body #qv66-map .qv66-plan button{padding:1px 0;white-space:nowrap;font-size:11px
  #stage[data-prince] #dark:before{content:"↶";font:21px serif}
  #stage[data-prince] .view-controls{gap:3px}
  #stage[data-prince] .view-controls button,#stage[data-prince] #dark{width:36px;min-width:36px;height:36px;min-height:36px}
- #stage[data-prince] ~ #visit-nav{bottom:max(12px,env(safe-area-inset-bottom));left:calc(50% - 16px)}
- #stage[data-prince] ~ #visit-nav button{font-size:12px;padding:4px 8px}
  #stage[data-prince] #pr-plan{max-height:calc(100dvh - 183px)}
  #visit-entry[data-location=passage] #visit-title{font-size:clamp(20px,6.7vw,35px)}
  #stage[data-prince] .chapter:after{content:"AI 场景演绎";font-size:11px;color:#ecd2ac}
 }
 @media(max-width:365px){
- #stage[data-prince] ~ #visit-nav button{padding:3px 4px}
 }
 
 #stage[data-queen=lower] #scenes{display:none!important}
-#tomb-menu,.entry-tools #visit-entry-archive{font:14px var(--visit-ui);padding:5px 10px;color:#ffdfac;background:#21150eef;border:1px solid #caa27099;border-radius:6px;cursor:pointer;min-height:32px}
-#tomb-menu{width:106px;color-scheme:dark}
-.entry-tools{display:flex;gap:10px}
 #visit-entry[data-location=outside] #visit-forward{font-size:18px;min-height:47px;padding:8px 24px}
 #mural-photo-label{font-size:14px;line-height:1.55}
 @media(max-width:700px){
- #tomb-menu{font-size:12px;width:79px;padding:3px}
- #visit-nav{gap:4px}
- #visit-nav button{font-size:12px;padding:3px 6px}
- .entry-tools{gap:4px}
- .entry-tools :is(#visit-entry-archive,#visit-gallery-outside){font-size:12px;padding:4px 6px}
  #visit-entry .visit-top{padding-inline:12px;gap:4px}
  #visit-entry .visit-top>span{font-size:13px;letter-spacing:0}
- #stage[data-prince] ~ #visit-nav button{padding:3px 5px}
- #stage[data-queen=lower] ~ #visit-nav,#stage[data-queen=front] ~ #visit-nav,#stage[data-queen=side] ~ #visit-nav{bottom:12px}
 }
-@media(max-width:380px){#stage[data-prince] #compass{display:none}#stage[data-prince] ~ #visit-nav{left:50%}.visit-top>span i{display:none}}
+@media(max-width:380px){#stage[data-prince] #compass{display:none}.visit-top>span i{display:none}}
 
 /* One descent, then explore with a local light before illuminating the panorama. */
 #visit-entry[data-location="outside"] .visit-copy {
@@ -615,7 +574,7 @@ body #qv66-map .qv66-plan button{padding:1px 0;white-space:nowrap;font-size:11px
 #visit-entry[data-arriving]{animation:into-night .43s ease-in both}
 @keyframes into-night{0%{opacity:1}100%{opacity:0}}
 #stage:is([data-state=booting],[data-state=dark],[data-state=revealing]) :is(.source-line,#tracking-cursor,#notice),
-#stage:is([data-state=booting],[data-state=dark],[data-state=revealing]) ~ :is(#qv66-map,#visit-nav,.archive-back){
+#stage:is([data-state=booting],[data-state=dark],[data-state=revealing]) ~ :is(#qv66-map,.archive-back){
   display:none!important
 }
 /* Let the former title animation begin on arrival, even after a long descent. */
@@ -728,17 +687,6 @@ body #qv66-map .qv66-plan button{padding:1px 0;white-space:nowrap;font-size:11px
   #visit-entry[data-location=passage]::before{transition:none}
 }
 
-/* All study links live on the valley page. */
-#visit-entry .entry-tools{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:clamp(8px,1.6vw,28px)}
-#visit-entry .entry-tools a,#visit-entry .entry-tools #visit-gallery-outside{
-  display:inline-flex;align-items:center;min-height:40px;padding:4px 0;
-  border:0;border-radius:0;color:#fff0cf;background:none;text-decoration:none;
-  font-size:clamp(15px,1.25vw,19px);letter-spacing:.035em;line-height:1.45;
-  text-shadow:0 1px 4px #1a0e06,0 0 8px #160c05;backdrop-filter:none;white-space:nowrap
-}
-#visit-entry .entry-tools :is(a:hover,button:hover,a:focus-visible,button:focus-visible){
-  color:#ffce87!important;text-decoration:underline!important;text-underline-offset:6px
-}
 #visit-entry[data-location=outside]::after{
   background:linear-gradient(0deg,#160f0cef,rgba(29,17,11,.58) 32%,transparent 68%),
              linear-gradient(90deg,#24180ecc,rgba(31,18,11,.26) 54%,transparent 83%),
@@ -746,8 +694,6 @@ body #qv66-map .qv66-plan button{padding:1px 0;white-space:nowrap;font-size:11px
 }
 @media(max-width:700px){
   #visit-entry .visit-top{align-items:center;gap:4px}
-  #visit-entry .entry-tools{gap:clamp(9px,2.8vw,18px)}
-  #visit-entry .entry-tools a,#visit-entry .entry-tools #visit-gallery-outside{font-size:clamp(13px,3.5vw,15px);letter-spacing:0}
 }
 @media(max-width:480px){
 }
@@ -787,4 +733,219 @@ body #qv66-map .qv66-plan button{padding:1px 0;white-space:nowrap;font-size:11px
 #hud .archive-back:is(:hover,:focus-visible){border-color:#ffe4ac;color:#fff3d1}
 @media(max-width:700px),(max-height:560px){
   #hud .chapter .archive-back{display:inline-block;font-size:12px;margin:0 8px 0 0;padding:4px 9px}
+}
+
+/* Fixed guide on the right. The chamber title, tomb list and map have separate areas. */
+#visit-entry .visit-top { inset: var(--guide-top) auto auto var(--guide-x); min-height: var(--guide-h); padding: 0 }
+#visit-entry[data-location=passage] .visit-copy { margin-top: max(var(--guide-clear), 11vh) }
+#visit-image-close { z-index: 4 }
+#hud .chapter-title {display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin:6px 0}
+#stage #hud {padding: var(--guide-top) var(--guide-x) 0}
+#stage #hud .chapter {max-width:min(390px, calc(100vw - 615px)); padding:9px 15px}
+#stage #hud .chapter h2 {margin:0; font-size:clamp(25px,2.5vw,36px); line-height:1.3}
+#stage #hud #history {
+  display:inline-flex; gap:6px; align-items:center; min-height:32px; padding:5px 12px;
+  font-size:14px; line-height:1.15; border:1px solid #ffe5b680; border-radius:5px;
+  background:#22150ce0; color:#ffe7bd
+}
+#stage #hud #history:hover { background:#57391c; border-color:#ffdfaa }
+#stage #hud #scene-index {font-size:13px; letter-spacing:.08em; font-weight:400; color:#ffdb9c}
+#stage #hud #scene-subtitle { font-size:14px; line-height:1.55 }
+#stage .control-row {left:var(--guide-x);right:var(--guide-x)}
+/* The trigger stays at the lower edge, so the list opens away from the pointer. */
+#tomb-rail {
+  --rail-w:clamp(226px,17vw,254px);
+  --fold-w:148px;
+  --trigger-h:43px;
+  position:fixed;z-index:15;left:var(--guide-x);
+  bottom:clamp(98px,14vh,160px);
+  display:flex;flex-direction:column-reverse;
+  width:var(--rail-w);
+  background:var(--guide-surface);
+  color:var(--guide-paper);
+  border:1px solid #d8b374bb;
+  border-radius:14px;
+  box-shadow:0 5px 16px #09111440;
+  transition:width .23s ease, border-radius .24s,opacity .16s;
+}
+#tomb-rail.folded {width:var(--fold-w);border-radius:28px}
+#tomb-choices {
+  display:grid;grid-template-rows:1fr;
+  opacity:1;visibility:inherit;overflow:hidden;
+  transition:grid-template-rows .26s cubic-bezier(.2,.72,.3,1), opacity .2s;
+}
+#tomb-rail.folded #tomb-choices {
+  grid-template-rows:0fr;opacity:0;visibility:hidden;pointer-events:none;
+  transition:grid-template-rows .23s cubic-bezier(.3,.1,.3,1), opacity .13s, visibility 0s .23s;
+}
+#tomb-choices .rail-list {
+  min-height:0;overflow:hidden;
+  display:flex;flex-direction:column;
+  width:calc(var(--rail-w) - 2px);
+}
+#tomb-rail button {
+  flex:none;display:flex;align-items:center;
+  color:inherit;min-height:0;cursor:pointer;letter-spacing:normal;
+  margin:0;background:transparent;border:none;box-shadow:none;
+  transition:color .16s,background-color .16s;
+}
+#tomb-rail button:focus-visible {outline:2px solid #ffdf95;outline-offset:-3px}
+#tomb-rail [data-tomb] {
+  position:relative;align-items:stretch;flex-direction:column;
+  text-align:left;gap:4px;
+  padding:10px 12px;margin:1px 6px;
+  border-radius:8px;
+  font-size:clamp(16px,1.23vw,19px);
+  line-height:1.23;white-space:nowrap;
+}
+#tomb-rail [data-tomb]:first-child {margin-top:6px}
+#tomb-rail [data-tomb]:last-child {margin-bottom:6px}
+#tomb-rail [data-tomb] small {
+  display:flex;align-items:center;gap:10px;
+  color:#dfbc86;
+  font:11.5px/1 Georgia,serif !important;
+  letter-spacing:.13em;
+}
+#tomb-rail [data-tomb] small::after {
+  content:"";height:1px;width:32px;background:currentColor;opacity:.4
+}
+#tomb-rail [data-tomb]::after {
+  content:"";position:absolute;right:14px;top:12px;
+  width:6px;height:6px;transform:rotate(45deg);
+  border:solid #dfbe83b3;border-width:1px 1px 0 0;
+}
+#tomb-rail [data-tomb]:not(:disabled):hover {background:#ffe5ad19;color:#fff6e2}
+#tomb-rail [data-tomb][aria-current] {
+  color:#251d11;background:var(--guide-inlay);opacity:1;cursor:default;
+  box-shadow:inset 0 0 0 1px #ffebba;
+}
+#tomb-rail [data-tomb][aria-current] small {color:#684821}
+#tomb-rail [data-tomb][aria-current]::after {background:#73522d;border:0}
+#tomb-rail #tomb-toggle {
+  position:relative;
+  border-radius:0 0 13px 13px;
+  padding:0 14px;gap:9px;width:100%;height:var(--trigger-h);
+  font-size:16px;letter-spacing:.08em;line-height:1;
+  white-space:nowrap;color:#f2d399;
+}
+#tomb-toggle[aria-expanded="true"]::before {
+  position:absolute;top:0;left:12px;right:12px;
+  content:"";height:1px;background:#dfb36d4f;
+}
+#tomb-rail.folded #tomb-toggle {border-radius:28px}
+#tomb-rail #tomb-toggle:hover {color:#fff2d7;background:#fff1bc12}
+#tomb-toggle .rail-gate {width:23px;height:21px;flex:none}
+#tomb-toggle .rail-caret {width:16px;height:16px;flex:none;margin-left:auto;transition:transform .22s}
+#tomb-toggle[aria-expanded="false"] .rail-caret {transform:rotate(180deg)}
+@media (max-width:900px) {
+  #tomb-rail {--rail-w:206px;bottom:96px}
+  #tomb-rail [data-tomb] {font-size:15px;padding:8px 10px}
+}
+@media (max-width:700px),(max-height:650px) {
+  #tomb-rail {--rail-w:177px;--fold-w:134px;--trigger-h:36px;bottom:max(75px,calc(62px + env(safe-area-inset-bottom)))}
+  #tomb-rail [data-tomb] {font-size:14px;min-height:36px;margin:0 4px;padding:6px;justify-content:center}
+  #tomb-rail [data-tomb]:first-child {margin-top:4px}
+  #tomb-rail [data-tomb]:last-child {margin-bottom:4px}
+  #tomb-rail [data-tomb]::after,#tomb-rail [data-tomb] small {display:none}
+  #tomb-rail #tomb-toggle {font-size:15px;padding-inline:11px;gap:7px}
+  #tomb-toggle .rail-gate {width:20px;height:18px}
+}
+@media (max-width:390px) {
+  #tomb-rail {--rail-w:158px;--fold-w:125px}
+  #tomb-rail [data-tomb] {font-size:13px;padding-inline:3px}
+  #tomb-rail #tomb-toggle {font-size:14px;gap:6px}
+}
+@media (max-height:500px),(max-width:360px) {
+  #tomb-rail {--trigger-h:32px;bottom:59px}
+  #tomb-rail [data-tomb] {min-height:30px;padding-block:4px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #tomb-rail, #tomb-choices, #tomb-rail.folded #tomb-choices, #tomb-toggle .rail-caret {transition:none}
+}
+#qv66-station .qv66-story {top:var(--guide-clear);left:var(--guide-x)}
+#qv66-station .qv66-route, #qv66-station .qv66-credit {left:var(--guide-x)}
+body:has(#qv66-station:not([hidden])) #tomb-rail {bottom: max(147px,17vh)}
+@media (max-width: 700px) { #stage[data-mural-reading] ~ #tomb-rail {visibility:hidden} }
+#stage[data-state=switching] ~ #tomb-rail {opacity:.62}
+#stage:is([data-state=dark],[data-state=booting],[data-state=revealing],[data-state=switching]) ~ #qv66-map {display:none}
+#stage #pr-plan, body #qv66-map { right: var(--guide-x) }
+#stage #pr-plan:not([open]), body #qv66-map:not(:has(details[open])) {width:max-content}
+#stage #pr-plan { max-height:calc(100dvh - var(--guide-clear) - 112px) }
+#qv66-map {max-height:calc(100dvh - var(--guide-clear) - 84px); overflow:auto}
+#stage #mural-reading {max-height:calc(100dvh - var(--guide-clear) * 2)}
+@media (min-width: 1061px) and (max-width: 1300px) {
+  #stage #hud .chapter {max-width: min(380px, 28vw)}
+}
+@media (max-width: 1060px) {
+  #stage #hud {padding-top:var(--guide-clear)}
+  #stage #hud .chapter {max-width:min(340px,calc(100vw - 2 * var(--guide-x)));padding:5px 10px}
+  #stage #hud .chapter h2 { font-size:23px }
+  #hud .chapter-title {gap:10px;margin:3px 0}
+  #stage #hud #history {min-height:29px;font-size:13px;padding:4px 9px}
+  #stage #hud #scene-index {font-size:12px}
+  #stage #hud #scene-subtitle {display:none}
+  #stage #pr-plan {top:auto; bottom:94px}
+  #stage #mural-reading { max-height: min(65dvh,calc(100dvh - var(--guide-clear) * 2)) }
+}
+@media (max-width: 700px),(max-height: 650px) {
+  #stage #pr-plan, #stage[data-queen] ~ #qv66-map { top:auto; bottom:max(75px,calc(62px + env(safe-area-inset-bottom))); max-height:calc(100dvh - 212px) }
+  body #stage .bottom-ui {inset:0}
+  #stage .control-row { bottom: max(13px,env(safe-area-inset-bottom)); align-items:center }
+  #stage .control-row #dark, #stage #reset {min-height:38px; height:38px; font-size:14px; padding:5px 10px}
+  #stage #reset {min-width:38px; font-size:20px}
+  #stage[data-prince] #dark:before {content:none}
+  #stage[data-prince] .control-row #dark {width:auto; min-width:80px}
+  #stage .source-line {display:none}
+  #stage[data-prince] .chapter:after {display:none}
+  #stage #mural-reading {max-height:48dvh}
+  #visit-image #visit-image-close {top: calc(var(--guide-clear) + 7px); right:21px}
+}
+@media (max-width:720px) {
+  #visit-entry .visit-top {display:none}
+  #stage #hud #scene-index {letter-spacing:.04em}
+  #stage #hud .chapter {max-width:calc(100vw - 2 * var(--guide-x))}
+  #stage #hud .chapter h2 {font-size:21px}
+  #stage #hud {padding-top:calc(var(--guide-clear) - 4px)}
+  #visit-entry[data-location=passage] .visit-copy {max-width: 82vw}
+  #stage #pr-plan, #stage[data-queen] ~ #qv66-map {max-width:calc(100vw - 198px)}
+  #stage[data-queen] ~ #qv66-map:not(:has(details[open])) summary strong{display:none}
+  #stage #intro {padding-top:var(--guide-clear)}
+}
+@media (max-width: 390px) {
+  #stage #pr-plan, #stage[data-queen] ~ #qv66-map {max-width:calc(100vw - 181px)}
+  #stage #pr-plan[open] .pr-grid button {font-size:10px}
+}
+@media (max-height: 500px) {
+  #stage { min-height:100dvh }
+  #stage #hud .chapter {padding-block:3px}
+  #stage #hud #scene-index, #stage #hud #scene-subtitle {display:none}
+  #stage #hud .chapter h2 {font-size:20px}
+  #stage #hud .chapter-title { margin:0 }
+  #stage #pr-plan, #stage[data-queen] ~ #qv66-map {bottom:59px; max-height:calc(100dvh - 118px)}
+  #stage #mural-reading { max-height:calc(100dvh - var(--guide-clear) * 2) }
+  #visit-entry[data-location=outside] .visit-copy {max-height:calc(100dvh - 95px)}
+}
+
+@media (max-width: 880px) {
+  #qv66-station[data-stop=stair] #qv66-stair-plates { bottom: 81px; left:var(--guide-x); max-width:calc(100% - 2 * var(--guide-x)) }
+  #qv66-station[data-stop=stair] #qv66-stepper { bottom:28px; left:auto; right:var(--guide-x); width:min(32vw,230px) }
+  #qv66-station:not([hidden]) + #qv66-map {bottom:130px}
+  body:has(#qv66-station:not([hidden])) #tomb-rail { bottom:130px }
+}
+@media (max-width: 460px) {
+  #qv66-station[data-stop=stair] #qv66-stair-plates button {font-size:11px; padding:4px 6px}
+}
+@media (max-width: 360px) {
+}
+@media (max-height: 560px) {
+  #qv66-station .qv66-story {top:var(--guide-clear); padding:4px 8px}
+  #qv66-station #qv66-evidence { margin-top: 2px; font-size:11px; min-height:26px }
+  #qv66-station #qv66-caption, #qv66-station .qv66-level {display:none}
+  #qv66-station[data-stop=stair] #qv66-stair-plates { bottom: 44px; left: 50%; transform: translateX(-50%); flex-wrap:nowrap; white-space:nowrap }
+  #qv66-station[data-stop=stair] #qv66-stair-plates button {font-size:11px; padding:4px 5px}
+  #qv66-station[data-stop=stair] #qv66-stepper {bottom:7px; left:50%; transform:translateX(-50%); width:145px}
+  #qv66-station:not([hidden]) + #qv66-map {bottom:84px}
+  body:has(#qv66-station:not([hidden])) #tomb-rail {bottom:84px}
+  #qv66-station[data-stop=stair] .qv66-route {bottom:30px}
+  #qv66-station .qv66-credit {display:none}
 }
